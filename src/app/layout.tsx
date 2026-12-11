@@ -1,33 +1,35 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import type { ReactNode } from "react";
+import { loadResume, text } from "@/lib/resume";
 import "./globals.css";
-import { Toaster } from "sonner";
 
 const jetbrains = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
+const resume = loadResume();
+
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Shivansh Portfolio",
-  icons: {
-    icon: "/shiv.jpeg",
-  },
-  description: "this is my personal portfolio website",
+  metadataBase: new URL(siteUrl),
+  title: `${resume.name} · ${resume.tagline}`,
+  description: text(resume.summary),
+  icons: { icon: "/shiv.jpeg" },
+  openGraph: { type: "profile", title: resume.name },
+  twitter: { card: "summary_large_image" },
 };
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${jetbrains.variable} ${jetbrains.className} bg-main-background`}
-      >
-        {children}
-        <Toaster position="top-center" />
-      </body>
+    <html lang="en" className={jetbrains.variable}>
+      <body className="font-mono antialiased">{children}</body>
     </html>
   );
 }
