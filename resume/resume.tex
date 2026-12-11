@@ -1,0 +1,158 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{iftex}
+
+\setlength{\columnsep}{-1pt}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+
+\setlength{\tabcolsep}{0in}
+\setlength{\parskip}{1pt}
+\linespread{0.99}
+
+\titleformat{\section}{
+  \scshape\raggedright\normalsize\bfseries
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+
+\setlist[itemize]{leftmargin=0.15in, topsep=2pt, partopsep=0pt, parsep=0pt, itemsep=2.5pt}
+
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+\vspace{-1pt}\item
+\textbf{#1} \hfill \textbf{\small #2} \\
+\textit{\small #3} \hfill \textit{\small #4} \vspace{-3pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+\vspace{-1pt}\item
+\small{#1} \hfill \small{#2} \vspace{-3pt}
+}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
+
+\begin{document}
+
+% Lines starting with %! feed the portfolio site; LaTeX ignores them.
+%! tagline backend · data · ai
+%! impact 100+ | employees query company data in plain English | Sniff, AI data platform
+%! impact 8,600+ | questions answered by Sniff | 6 roles, audited PII access
+%! impact 0 | rows lost migrating 3 production databases | clinic, IAM, booking
+%! impact ~300x | less data per warehouse refresh | reports went nightly → 30 min
+%! impact 10,000+ | users on async FastAPI services | latency cut 40–50%
+
+%----------HEADING----------
+\begin{center}
+{\LARGE \scshape Shivansh Aggarwal} \\[1pt]
+\small
+\href{mailto:shivneeraj2004@gmail.com}{shivneeraj2004@gmail.com} $|$
+\href{https://www.linkedin.com/in/shivaggarwal2608/}{linkedin.com/in/shivaggarwal2608} $|$
+\href{https://github.com/shivgitcode}{github.com/shivgitcode}
+\end{center}
+\vspace{-8pt}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Backend engineer with 15+ months shipping production Python services at Vetic, a multi-city veterinary clinic chain. Built a multi-clinic SaaS platform, billing workflows and an AI data platform with role-based permissions and audit logs used across teams, and designed the company's data warehouse and private cloud infrastructure.}
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Vetic}{June 2026 -- Present}
+{SDE-1, Backend $|$ Python, FastAPI, Django, Redshift, dbt, AWS}{Gurgaon, Haryana}
+\resumeItemListStart
+\resumeItem{Shipped \textbf{Sniff}, an \textbf{AI data platform (MCP gateway)} adopted by \textbf{100+ employees} across ops, analytics and engineering to query PostgreSQL, Redshift, MongoDB and Grafana in plain English via Claude (\textbf{8,600+ queries}); role-based permissions for 6 roles, Google OAuth and auditable PII access logs}
+\resumeItem{Built the \textbf{At Home Services} backend: three-tier JWT auth, Exotel call masking with OTP doctor-patient matching, encrypted visit OTPs with GPS proximity checks, and a practitioner revenue dashboard}
+\resumeItem{Launched B2B partner channels (TimesPrime, Benepik, Plum) via SSO and coupon validation; moved service alerting from Discord to Slack and unified logging across 100 consumer files}
+\resumeItem{Migrated 3 production PostgreSQL databases (clinic, IAM, booking) to private-subnet RDS with \textbf{zero data loss}, using a pg\_dump/pg\_restore tool gated on row-count validation, with dry runs and end-to-end tests}
+\resumeItem{Built Vetic's first \textbf{data warehouse}: Python ELT from MongoDB, PostgreSQL, Meta Ads API and BigQuery into \textbf{Amazon Redshift}, modelled in \textbf{76 dbt models with 75 data tests} for revenue, membership, inventory and lead-attribution reports}
+\resumeItem{Cut report freshness from nightly to \textbf{30 minutes} with watermark-based incremental loads that land only changed rows instead of re-loading \textbf{650K rows per run ($\sim$300x less)}; MongoDB reads pinned to secondaries to protect production}
+\resumeItemListEnd
+
+\resumeSubheading
+{Vetic}{July 2025 -- June 2026}
+{Software Developer Intern, Backend $|$ Python, FastAPI, Terraform, AWS}{Gurgaon, Haryana}
+\resumeItemListStart
+\resumeItem{Built backend for the Vetic App and Veterinary Management System (VMS), turning it into a scalable multi-clinic SaaS platform}
+\resumeItem{Built GenAI workflows automating EMRs and billing, cutting manual data entry by \textbf{80\%} and lifting clinic revenue by \textbf{8\%}}
+\resumeItem{Architected secure AWS infrastructure (VPC, EC2, RDS, NAT, Bastion) and cut cloud costs by \textbf{30\%} via Graviton and rightsizing}
+\resumeItem{Engineered async FastAPI services for \textbf{10,000+ users}, cutting latency \textbf{40--50\%}; event-driven real-time billing sync via WebSockets and Pub/Sub}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{BuyNest} $|$ \emph{TypeScript, React, Express.js, PostgreSQL, AWS S3}}{\href{https://github.com/shivgitcode/buynest}{github.com/shivgitcode/buynest}}
+\resumeItemListStart
+\resumeItem{Full-stack e-commerce platform with Cashfree payments, React Query caching, S3 storage and an optimized PostgreSQL schema}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{GIMI} $|$ \emph{Go, Ollama, OpenAI, Gemini}}{\href{https://github.com/shivgitcode/gimi}{github.com/shivgitcode/gimi}}
+\resumeItemListStart
+\resumeItem{Open-source Go CLI that reads Git diffs and writes conventional commit messages through pluggable AI backends in $\sim$2s}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Skills}
+\small{
+\textbf{Languages:} Python, SQL, TypeScript, JavaScript, Go \\
+\textbf{Backend:} FastAPI, Django, Node.js, Express.js, REST APIs, WebSockets, SSE, OAuth 2.1, JWT, RBAC \\
+\textbf{Data \& AI:} Amazon Redshift, dbt, ELT, Data Modeling, PostgreSQL, MongoDB, Redis, BigQuery, MCP, GenAI Workflows \\
+\textbf{Cloud \& DevOps:} AWS (EC2, S3, RDS, VPC), Terraform, Docker, Kubernetes, CI/CD, Nginx, Linux, Grafana, Git \\
+\textbf{Frontend:} React.js, Next.js, Tailwind CSS, TanStack Query
+}
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Chitkara University}{Rajpura, Punjab}
+{Bachelor of Engineering in Computer Science $|$ CGPA: 8.91/10.0}{June 2026}
+\resumeSubHeadingListEnd
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+\resumeItemListStart
+\resumeItem{\textbf{3rd Prize, HackWars 2024} (Chandigarh University): INR 20,000 prize among 2,000+ participants \hfill Sep 2024}
+\resumeItem{\textbf{2nd Place, National Techno-Food Hackathon} (ICAR-CIPHET): INR 20,000 prize at national level \hfill Oct 2024}
+\resumeItemListEnd
+
+\end{document}
