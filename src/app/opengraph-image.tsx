@@ -4,9 +4,8 @@ import { ImageResponse } from "next/og";
 import { loadResume } from "@/lib/resume";
 
 const resume = loadResume();
-const role = resume.experience[0];
 
-export const alt = `${resume.name} · ${role.title} @ ${role.org}`;
+export const alt = `${resume.name} · ${resume.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -66,7 +65,7 @@ export default function Image() {
           color: "#9fadc2",
         }}
       >
-        {role.title} @&nbsp;<span style={{ color: "#7cc4ff" }}>{role.org}</span>
+        {resume.tagline}
       </div>
       <div style={{ display: "flex", gap: 40, marginTop: "auto" }}>
         {resume.impact.slice(0, 3).map((i) => (

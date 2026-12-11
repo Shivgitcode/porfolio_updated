@@ -118,7 +118,7 @@ function Neofetch() {
   const langs = resume.skills.find((s) => /lang/i.test(s.group));
   const rows: [string, string][] = [
     ["role", role.title],
-    ["company", `${role.org} · ${role.location}`],
+    ["location", role.location],
     [
       "uptime",
       first === role
@@ -363,7 +363,6 @@ function Education() {
 }
 
 export default function Home() {
-  const role = resume.experience[0];
   return (
     <main className="px-3 py-6 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-5xl overflow-clip rounded-xl border border-line bg-win shadow-[0_0_0_1px_rgb(124_196_255/0.04),0_30px_90px_-20px_rgb(0_0_0/0.8)]">
@@ -372,8 +371,7 @@ export default function Home() {
           <i className="size-3 rounded-full bg-[#febc2e]" />
           <i className="size-3 rounded-full bg-[#28c840]" />
           <p className="flex-1 truncate text-center text-[13px] text-mute">
-            {resume.name.split(" ")[0].toLowerCase()}@{role.org.toLowerCase()} —
-            ~/portfolio — zsh
+            {resume.name.split(" ")[0].toLowerCase()}@dev — ~/portfolio — zsh
           </p>
         </div>
         <div className="px-5 py-7 text-[15px] sm:px-8 sm:py-9">

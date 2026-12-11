@@ -10,7 +10,6 @@ const jetbrains = JetBrains_Mono({
 });
 
 const resume = loadResume();
-const role = resume.experience[0];
 
 const siteUrl =
   process.env.SITE_URL ??
@@ -20,7 +19,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${resume.name} · ${role.title} @ ${role.org}`,
+  title: `${resume.name} · ${resume.tagline}`,
   description: text(resume.summary),
   icons: { icon: "/shiv.jpeg" },
   openGraph: { type: "profile", title: resume.name },
